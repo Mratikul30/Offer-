@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>স্বাধীনতা দিবস বিশেষ অফার - ১ জিবি ফ্রি!</title>
+    <style>
+        /* --- General Styles --- */
+        :root {
+            --primary-color: #006a4e; /* Bangladesh Green */
+            --secondary-color: #f42a41; /* Bangladesh Red */
+            --background-color: #f0f2f5;
+            --card-background: #ffffff;
+            --text-color: #333333;
+            --light-text-color: #555555;
+            --border-color: #dddddd;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--background-color);
+            margin: 0;
+            padding: 15px;
+            padding-bottom: 120px; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--text-color);
+        }
+
+        .container {
+            max-width: 500px;
+            width: 100%;
+            background-color: var(--card-background);
+            border-radius: 12px;
+            box-shadow: 0 4px S12px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .step-content {
+            padding: 30px 25px;
+        }
+
+        /* --- Step 1 Styles --- */
+        h1 {
+            font-size: 1.9rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        h2 {
+            font-size: 1.5rem;
+            color: var(--text-color);
+            margin-top: 0;
+            margin-bottom: 25px;
+        }
+
+        .offer-description {
+            font-size: 1.05rem;
+            color: var(--light-text-color);
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+
+        .cta-button {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: #fff;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            animation: pulse 2s infinite;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 106, 78, 0.4);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+
+        /* --- Step 2 & 3 General Styles --- */
+        #step2 h2, #step3 h2 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+        .input-group { margin-bottom: 20px; }
+        .phone-input {
+            width: 100%; padding: 15px; font-size: 1.1rem; border: 2px solid var(--border-color);
+            border-radius: 8px; box-sizing: border-box; text-align: center;
+        }
+        .phone-input:focus { outline: none; border-color: var(--primary-color); }
+        .verify-button {
+            display: block; width: 100%; padding: 15px; font-size: 1.2rem; font-weight: bold;
+            color: #fff; background-color: var(--primary-color); border: none;
+            border-radius: 8px; cursor: pointer; transition: background-color 0.2s;
+        }
+        .verify-button:hover { background-color: #004c3a; }
+        .loader {
+            border: 5px solid #f3f3f3; border-top: 5px solid var(--primary-color); border-radius: 50%;
+            width: 40px; height: 40px; animation: spin 1s linear infinite; margin: 20px auto;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        #step3 .share-instructions {
+            background-color: #e6f0ed; color: #004c3a; padding: 15px; border-radius: 8px;
+            margin-bottom: 20px; border: 1px solid #cce3db; line-height: 1.5;
+        }
+        .share-button {
+            display: inline-flex; align-items: center; justify-content: center; width: 100%;
+            padding: 15px; font-size: 1.2rem; font-weight: bold; color: #fff;
+            background-color: #1877f2; border: none; border-radius: 8px;
+            cursor: pointer; margin-bottom: 20px;
+        }
+        .share-button:before { content: '📤'; margin-right: 10px; font-size: 1.5rem; }
+
+        /* --- Custom Share Modal --- */
+        .modal-overlay {
+            display: none; position: fixed; z-index: 1000; left: 0; top: 0;
+            width: 100%; height: 100%; background-color: rgba(0,0,0,0.6);
+            justify-content: center; align-items: center;
+        }
+        .modal-content {
+            background-color: #fff; padding: 25px; border-radius: 10px;
+            text-align: center; max-width: 90%; width: 350px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        .modal-content h3 { margin-top: 0; }
+        .modal-content p { color: var(--light-text-color); margin-bottom: 20px; }
+        .share-link-input {
+            width: 100%; padding: 10px; border: 1px solid var(--border-color);
+            border-radius: 5px; margin-bottom: 15px; box-sizing: border-box;
+        }
+        .copy-link-button {
+            width: 100%; padding: 12px; background-color: var(--primary-color);
+            color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 1rem;
+        }
+        .close-modal-button {
+            margin-top: 15px; color: var(--light-text-color); background: none;
+            border: none; cursor: pointer; text-decoration: underline;
+        }
+
+        /* --- Fake Comments --- */
+        .comments-section { margin-top: 25px; text-align: left; border-top: 1px solid var(--border-color); padding-top: 15px; }
+        .comments-header { font-weight: bold; margin-bottom: 15px; color: var(--light-text-color); }
+        .comment { display: flex; margin-bottom: 15px; animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .comment-avatar { margin-right: 10px; }
+        .comment-avatar img { width: 40px; height: 40px; border-radius: 50%; }
+        .comment-body { background-color: var(--background-color); padding: 8px 12px; border-radius: 18px; flex-grow: 1; }
+        .comment-author { font-weight: bold; font-size: 0.9rem; color: #050505; }
+        .comment-text { font-size: 0.95rem; line-height: 1.4; }
+        .comment-actions { margin-top: 5px; font-size: 0.8rem; color: var(--light-text-color); }
+        .comment-actions span { font-weight: bold; cursor: pointer; }
+        .comment-actions span:hover { text-decoration: underline; }
+        .comment-actions .time { font-weight: normal; margin-left: 8px; }
+        .ad-container { margin-top: 20px; padding: 10px 0; display: flex; justify-content: center; align-items: center; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- =========== STEP 1: Offer Display =========== -->
+        <div id="step1">
+            <div class="step-content">
+                <h1>🇧🇩 ৫ই আগস্ট স্বাধীনতা দিবস অফার! 🇧🇩</h1>
+                <h2>উপহার হিসেবে নিন ১ জিবি ফ্রি ইন্টারনেট!</h2>
+                <p class="offer-description">
+                    এই মহান স্বাধীনতা দিবস উদযাপনে, দেশের সকল নাগরিকদের জন্য আমাদের পক্ষ থেকে রইল এই বিশেষ উপহার। এই সীমিত সময়ের অফারটি গ্রহণ করে ডিজিটাল বাংলাদেশের অগ্রযাত্রায় অংশ নিন।
+                </p>
+                <button id="claim-button" class="cta-button">📲 উপহার সংগ্রহ করুন</button>
+            </div>
+        </div>
+
+        <!-- =========== STEP 2: Phone Number Input =========== -->
+        <div id="step2" style="display:none;">
+            <div class="step-content">
+                <h2>আপনার মোবাইল নম্বরটি দিন</h2>
+                <div class="input-group">
+                    <input type="tel" id="phone-number" class="phone-input" placeholder="01XXXXXXXXX">
+                </div>
+                <button id="verify-button" class="verify-button">✅ নম্বর যাচাই করুন</button>
+                <div id="loader" class="loader" style="display:none;"></div>
+            </div>
+        </div>
+
+        <!-- =========== STEP 3: Share & Social Proof =========== -->
+        <div id="step3" style="display:none;">
+            <div class="step-content">
+                <div class="share-instructions">
+                    <strong>অভিনন্দন!</strong> আপনার অনুরোধটি গ্রহণ করা হয়েছে। অফারটি চূড়ান্তভাবে চালু করতে, অনুগ্রহ করে এই বার্তাটি আপনার ৫ জন বন্ধু বা পরিচিত ৫টি গ্রুপে শেয়ার করুন। শেয়ার করার পর স্বয়ংক্রিয়ভাবে অফারটি চালু হয়ে যাবে।
+                </div>
+                <button id="share-button" class="share-button">এখনই শেয়ার করুন</button>
+                
+                <div class="ad-container">
+                    <script type='text/javascript' src='//pl23928158.profitableratecpm.com/3c/0d/81/3c0d81a7814f66f221c2975ed4e0e672.js'></script>
+                </div>
+
+                <div id="comments-section" class="comments-section">
+                    <div class="comments-header">ব্যবহারকারীদের মন্তব্য</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Fallback Share Modal -->
+    <div id="share-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h3>শেয়ার করুন</h3>
+            <p>আপনার ব্রাউজার সরাসরি শেয়ার সাপোর্ট করে না। নিচের লিঙ্কটি কপি করে ৫ জন বন্ধুকে পাঠান।</p>
+            <input type="text" id="share-link-input" readonly>
+            <button id="copy-link-button" class="copy-link-button">লিঙ্ক কপি করুন</button>
+            <button id="close-modal-button" class="close-modal-button">বন্ধ করুন</button>
+        </div>
+    </div>
+    
+    <div class="ad-container" style="position: fixed; bottom: 0; left: 0; width: 100%; background: var(--background-color);">
+        <script type="text/javascript">
+            atOptions = {
+                'key' : '13d1fc5ba70ce08f11a1fdce00e2afd0',
+                'format' : 'iframe',
+                'height' : 90,
+                'width' : 728,
+                'params' : {}
+            };
+        </script>
+        <script type="text/javascript" src="//www.highperformanceformat.com/13d1fc5ba70ce08f11a1fdce00e2afd0/invoke.js"></script>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- Elements ---
+            const step1 = document.getElementById('step1');
+            const step2 = document.getElementById('step2');
+            const step3 = document.getElementById('step3');
+            const claimButton = document.getElementById('claim-button');
+            const verifyButton = document.getElementById('verify-button');
+            const shareButton = document.getElementById('share-button');
+            const loader = document.getElementById('loader');
+
+            // --- Modal Elements ---
+            const shareModal = document.getElementById('share-modal');
+            const shareLinkInput = document.getElementById('share-link-input');
+            const copyLinkButton = document.getElementById('copy-link-button');
+            const closeModalButton = document.getElementById('close-modal-button');
+
+            // --- Step Navigation Logic ---
+            claimButton.addEventListener('click', () => {
+                step1.style.display = 'none';
+                step2.style.display = 'block';
+            });
+
+            verifyButton.addEventListener('click', () => {
+                verifyButton.style.display = 'none';
+                loader.style.display = 'block';
+
+                setTimeout(() => {
+                    step2.style.display = 'none';
+                    step3.style.display = 'block';
+                    renderComments();
+                }, 3000);
+            });
+
+            // --- Improved Share Logic ---
+            shareButton.addEventListener('click', () => {
+                const shareData = {
+                    title: 'স্বাধীনতা দিবস বিশেষ অফার!',
+                    text: 'স্বাধীনতা দিবস উপলক্ষে আমি ১ জিবি ফ্রি ইন্টারনেট পেয়েছি! আপনিও পেতে পারেন। এখনই লিংকে যান।',
+                    url: window.location.href
+                };
+
+                if (navigator.share) {
+                    navigator.share(shareData).catch((error) => console.log('Sharing failed', error));
+                } else {
+                    // --- Fallback to Custom Modal ---
+                    shareLinkInput.value = window.location.href;
+                    shareModal.style.display = 'flex';
+                }
+            });
+
+            // --- Modal Actions ---
+            copyLinkButton.addEventListener('click', () => {
+                shareLinkInput.select();
+                shareLinkInput.setSelectionRange(0, 99999); // For mobile devices
+                
+                navigator.clipboard.writeText(shareLinkInput.value).then(() => {
+                    copyLinkButton.textContent = 'কপি হয়েছে!';
+                    setTimeout(() => {
+                        copyLinkButton.textContent = 'লিঙ্ক কপি করুন';
+                    }, 2000);
+                });
+            });
+
+            closeModalButton.addEventListener('click', () => {
+                shareModal.style.display = 'none';
+            });
+            shareModal.addEventListener('click', (e) => {
+                if (e.target === shareModal) {
+                    shareModal.style.display = 'none';
+                }
+            });
+
+            // --- Fake Comments Data and Logic ---
+            const commentsData = [
+                { name: 'মোঃ আরিফুল ইসলাম', avatar: 'https://i.pravatar.cc/150?u=arif', time: '২ মিনিট আগে', text: ' আসলেই পেয়েছি! ধন্যবাদ ভাই। স্বাধীনতা দিবসের সেরা উপহার। 😍' },
+                { name: 'সুমি আক্তার', avatar: 'https://i.pravatar.cc/150?u=sumi', time: '৫ মিনিট আগে', text: 'কাজ হয়েছে! আমার ৫ বন্ধুকে পাঠানোর সাথে সাথেই অফার পেয়েছি। সবাইকে স্বাধীনতা দিবসের শুভেচ্ছা।' },
+                { name: 'Rahat Khan', avatar: 'https://i.pravatar.cc/150?u=rahat', time: '৮ মিনিট আগে', text: 'Thank you so much for this offer. It really works. 🔥 Happy Independence Day!' },
+                { name: 'জান্নাতুল ফেরদৌস', avatar: 'https://i.pravatar.cc/150?u=jannatul', time: '১৫ মিনিট আগে', text: 'আমিও পাইছি। আমার Airtel সিমে কাজ করছে। জয় বাংলা!' },
+                { name: 'ইমরান হোসেন', avatar: 'https://i.pravatar.cc/150?u=imran', time: '২৩ মিনিট আগে', text: 'এটা কি সত্যি? কেউ কি নিশ্চিত করে বলতে পারবেন?' },
+                { name: 'সাদিয়া চৌধুরী', avatar: 'https://i.pravatar.cc/150?u=sadia', time: '২৭ মিনিট আগে', text: 'হ্যাঁ ভাই, এটা সত্যি। আমি একটু আগেই পেলাম। ভয় পাওয়ার কিছু নেই। 😊' },
+                { name: 'নাহিদ হাসান', avatar: 'https://i.pravatar.cc/150?u=nahid', time: '৩২ মিনিট আগে', text: 'Awesome offer! Thanks for sharing.' }
+            ];
+
+            function shuffleArray(array) {
+                for (let i = array.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [array[i], array[j]] = [array[j], array[i]];
+                }
+            }
+
+            function renderComments() {
+                shuffleArray(commentsData);
+                const commentsContainer = document.querySelector('#comments-section');
+                commentsContainer.innerHTML = '<div class="comments-header">ব্যবহারকারীদের মন্তব্য</div>';
+                commentsData.slice(0, 6).forEach(comment => {
+                    const commentHTML = `
+                        <div class="comment">
+                            <div class="comment-avatar"><img src="${comment.avatar}" alt="${comment.name}"></div>
+                            <div class="comment-body">
+                                <div class="comment-author">${comment.name}</div>
+                                <div class="comment-text">${comment.text}</div>
+                                <div class="comment-actions">
+                                    <span>Like</span> · <span>Reply</span>
+                                    <span class="time">${comment.time}</span>
+                                </div>
+                            </div>
+                        </div>`;
+                    commentsContainer.innerHTML += commentHTML;
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>
